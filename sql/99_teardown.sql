@@ -1,0 +1,5 @@
+-- 99_teardown.sql  (destructive: removes all rollout metadata and the demo)
+-- Does NOT revert CLUSTER BY AUTO on production tables; run 07_rollback.sql first if needed.
+-- DROP DATABASE IF EXISTS OPTIMA_OPS;
+-- DROP ROLE IF EXISTS OPTIMA_OPERATOR;
+-- DROP INTEGRATION IF EXISTS OPTIMA_EMAIL_INT;
