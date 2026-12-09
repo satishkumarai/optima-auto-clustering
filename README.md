@@ -13,6 +13,14 @@ A governed rollout toolkit for **Snowflake Optima Clustering automatic clusterin
 | Cost guardrails | `sql/06_alerts.sql`: Alerts for credit spikes, key changes, pruning regression (resource monitors can't cap clustering) |
 | Undo | `sql/07_rollback.sql`: restore the captured explicit key, or drop clustering |
 
+## Interactive Quickstart Guide
+
+A standalone, browser-based guide covering architecture, prerequisites, deployment, rollout workflow, monitoring, cost controls, rollback, troubleshooting, and operational checks:
+
+[Open the interactive Quickstart](QUICKSTART.html)
+
+The guide is self-contained and can also be published with GitHub Pages.
+
 ## Quickstart
 ```sql
 -- 1. Control plane

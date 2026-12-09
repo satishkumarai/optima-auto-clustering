@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive developer quickstart for Optima Auto Clustering, a governed Snowflake rollout toolkit.">
+<title>Optima Auto Clustering — Interactive Quickstart | Snowflake Chronicles</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d2e;--panel2:#14243a;--text:#e8f0fa;--muted:#9fb0c5;--line:#263a53;--blue:#55b8ff;--cyan:#72e1e8;--green:#65d6a3;--amber:#f4c66a;--red:#ff8d8d;--code:#07101c;--shadow:0 18px 48px #0005;--side:284px}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f7fb;--panel:#fff;--panel2:#edf4fb;--text:#17263a;--muted:#5c6d82;--line:#d8e2ee;--blue:#087fc4;--cyan:#087f91;--green:#16865b;--amber:#946000;--red:#b43e3e;--code:#101d2e;--shadow:0 12px 32px #18304b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.top{height:70px;position:fixed;z-index:20;inset:0 0 auto 0;display:flex;align-items:center;gap:18px;padding:0 24px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.brand{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--blue)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.04em;font-weight:500}.top-title{font-weight:700;font-size:14px;border-left:1px solid var(--line);padding-left:18px}.top-actions{margin-left:auto;display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 11px;border-radius:9px;font:inherit;font-size:12px;cursor:pointer}.btn:hover{border-color:var(--blue)}.progress{position:fixed;z-index:30;top:69px;left:0;height:2px;background:var(--blue);width:0;transition:width .12s}
+.sidebar{position:fixed;top:70px;bottom:0;left:0;width:var(--side);overflow:auto;padding:26px 18px 36px;border-right:1px solid var(--line);background:var(--bg)}.side-label{font-size:10px;color:var(--muted);letter-spacing:.15em;font-weight:800;margin:0 10px 10px}.nav a{display:block;color:var(--muted);font-size:13px;padding:7px 10px;border-radius:7px;margin:2px 0}.nav a.active,.nav a:hover{color:var(--text);background:var(--panel2);text-decoration:none}.nav a.active{box-shadow:inset 2px 0 var(--blue)}.side-note{margin:24px 8px;padding:13px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px}
+main{margin-left:var(--side);padding:104px clamp(22px,5vw,76px) 70px;max-width:1500px}.hero{padding:38px 0 42px;border-bottom:1px solid var(--line);margin-bottom:35px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.04em;max-width:900px;margin:13px 0}.hero p{max-width:820px;color:var(--muted);font-size:17px}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:24px}.pill{border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:var(--panel)}
+section{margin:0 0 58px;scroll-margin-top:92px}.section-kicker{font-size:10px;color:var(--cyan);letter-spacing:.16em;font-weight:800;text-transform:uppercase}h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.03em;line-height:1.2;margin:7px 0 18px}h3{font-size:19px;margin:27px 0 8px}h4{font-size:14px;margin:18px 0 6px}p{margin:9px 0 14px}.lead{font-size:17px;color:var(--muted);max-width:900px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow)}.card h3,.card h4{margin:0 0 8px}.card p{margin:0;color:var(--muted);font-size:13px}.callout{padding:15px 17px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;background:var(--panel);margin:17px 0}.callout.warn{border-left-color:var(--amber)}.callout.good{border-left-color:var(--green)}.callout.danger{border-left-color:var(--red)}.tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:var(--muted);margin:0 5px 4px 0}.tag.good{color:var(--green)}.tag.warn{color:var(--amber)}.tag.bad{color:var(--red)}
+pre{position:relative;background:var(--code);color:#dbe9f8;border:1px solid var(--line);border-radius:11px;padding:18px 48px 18px 17px;overflow:auto;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2;margin:12px 0 18px}pre code{font:inherit}.copy{position:absolute;top:8px;right:8px;background:#1a2d43;color:#dbe9f8;border:1px solid #38516d;border-radius:6px;padding:5px 8px;font-size:10px;cursor:pointer}.copy:focus,.btn:focus,a:focus{outline:2px solid var(--blue);outline-offset:2px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:15px 0}table{width:100%;border-collapse:collapse;min-width:640px;background:var(--panel);font-size:13px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:var(--panel2)}tr:last-child td{border-bottom:0}code.inline{font:12px ui-monospace,monospace;background:var(--panel2);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto}.diagram svg{min-width:700px;width:100%;height:auto}.node{fill:var(--panel2);stroke:var(--blue);stroke-width:1.5}.node2{fill:var(--panel);stroke:var(--cyan);stroke-width:1.5}.dtext{fill:var(--text);font:13px ui-sans-serif,system-ui}.dsmall{fill:var(--muted);font:11px ui-sans-serif,system-ui}.edge{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#arr)}
+.checklist{display:grid;gap:9px;margin:16px 0}.check{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);padding:11px 13px;border-radius:9px;font-size:13px}.check input{margin-top:5px;accent-color:var(--blue)}.check.done span{text-decoration:line-through;color:var(--muted)}details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:10px 0}summary{cursor:pointer;font-weight:650;font-size:13px}details p{color:var(--muted);font-size:13px}.footer{border-top:1px solid var(--line);padding:35px 0 20px;margin-top:60px}.social{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;margin:15px 0}.small{font-size:11px;color:var(--muted)}.mobile-menu{display:none}
+@media(max-width:1000px){:root{--side:245px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.top{padding:0 14px}.top-title{display:none}.mobile-menu{display:inline-flex}.sidebar{transform:translateX(-105%);transition:transform .2s;z-index:25;width:290px;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}main{margin-left:0;padding:94px 18px 50px}.grid{grid-template-columns:1fr}.hero{padding-top:20px}.top-actions .btn{padding:7px 9px}.diagram{padding:8px}}
+@media print{.top,.sidebar,.progress,.top-actions,.copy,.mobile-menu{display:none!important}main{margin:0;padding:0;max-width:none}body{background:#fff;color:#111;font-size:11pt}.card,.callout,details,.diagram{box-shadow:none;break-inside:avoid;background:#fff;color:#111;border-color:#bbb}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f4f4;color:#111;border-color:#ccc}a{color:#111;text-decoration:underline}section{break-inside:auto}.hero{padding-top:0}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="top">
+  <button class="btn mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
+  <div class="brand">SNOWFLAKE CHRONICLES<small>Practical Snowflake Engineering · Open Source · Architecture</small></div>
+  <div class="top-title">Optima Auto Clustering</div>
+  <div class="top-actions">
+    <button class="btn" id="themeBtn" aria-label="Toggle theme">Light theme</button>
+    <button class="btn" onclick="window.print()">Print / PDF</button>
+  </div>
+</header>
+<aside class="sidebar" id="sidebar">
+  <div class="side-label">QUICKSTART GUIDE</div>
+  <nav class="nav" id="nav">
+    <a href="#overview">01 · Overview</a><a href="#architecture">02 · Architecture</a><a href="#structure">03 · Repository</a><a href="#prerequisites">04 · Prerequisites</a><a href="#installation">05 · Setup</a><a href="#configuration">06 · Configuration</a><a href="#first-run">07 · First rollout</a><a href="#features">08 · Core features</a><a href="#testing">09 · Validation</a><a href="#deployment">10 · Operations</a><a href="#security">11 · Security</a><a href="#troubleshooting">12 · Troubleshooting</a><a href="#production">13 · Production</a><a href="#explore">14 · Further exploration</a>
+  </nav>
+  <div class="side-note">A source-grounded guide generated from the uploaded repository archive. Verify account-specific permissions and current Snowflake service behaviour before production use.</div>
+</aside>
+<main>
+<div class="hero" id="overview">
+  <div class="eyebrow">Interactive developer quickstart · Snowflake operations</div>
+  <h1>Optima Auto Clustering</h1>
+  <p>A governed rollout toolkit for Snowflake <strong>CLUSTER BY AUTO</strong>. It adds candidate discovery, allowlisted rollout waves, pruning baselines, key-state history, cost alerts and rollback around the native automatic clustering capability.</p>
+  <div class="meta"><span class="pill">Repository: <a href="https://github.com/satishkumarai/optima-auto-clustering" target="_blank" rel="noopener">satishkumarai/optima-auto-clustering ↗</a></span><span class="pill">SQL-first toolkit</span><span class="pill">License: not present in supplied archive</span></div>
+  <div class="meta"><span>Created by <a href="https://www.linkedin.com/in/satishkumar-snowflake/" target="_blank" rel="noopener">Satish Kumar</a> · Senior Technical Specialist · LTIMindtree</span><span>Snowflake Chronicles</span></div>
+  <div class="callout good"><strong>What this guide covers:</strong> inspect workload candidates → approve a rollout wave → capture a baseline → dry-run → enable AUTO → monitor keys, pruning and credits → rollback when required.</div>
+</div>
+
+<section id="architecture">
+<div class="section-kicker">02 / System design</div><h2>Architecture overview</h2>
+<p class="lead">The toolkit separates rollout governance from Snowflake's key-selection engine. The platform team controls which tables enter a wave; Optima evaluates workload patterns and can apply or adapt the clustering key.</p>
+<div class="diagram">
+<svg viewBox="0 0 1000 480" role="img" aria-label="Optima Auto Clustering architecture diagram">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor"/></marker></defs>
+<rect x="18" y="18" width="964" height="442" rx="15" fill="none" stroke="var(--line)" stroke-dasharray="5 5"/>
+<text x="40" y="48" class="dtext" font-weight="700">PLATFORM CONTROL PLANE · OPTIMA_OPS.CONTROL</text>
+<rect class="node" x="45" y="78" width="180" height="72" rx="10"/><text class="dtext" x="135" y="107" text-anchor="middle">Candidate discovery</text><text class="dsmall" x="135" y="127" text-anchor="middle">01_candidate_discovery.sql</text>
+<rect class="node" x="280" y="78" width="180" height="72" rx="10"/><text class="dtext" x="370" y="107" text-anchor="middle">Rollout allowlist</text><text class="dsmall" x="370" y="127" text-anchor="middle">ROLLOUT_ALLOWLIST</text>
+<rect class="node" x="515" y="78" width="190" height="72" rx="10"/><text class="dtext" x="610" y="107" text-anchor="middle">Enable wave procedure</text><text class="dsmall" x="610" y="127" text-anchor="middle">dry-run / EXECUTE AS OWNER</text>
+<rect class="node2" x="760" y="78" width="180" height="72" rx="10"/><text class="dtext" x="850" y="107" text-anchor="middle">Business tables</text><text class="dsmall" x="850" y="127" text-anchor="middle">CLUSTER BY AUTO</text>
+<path class="edge" d="M225 114 H280 M460 114 H515 M705 114 H760"/>
+<rect class="node2" x="760" y="210" width="180" height="74" rx="10"/><text class="dtext" x="850" y="239" text-anchor="middle">Snowflake Optima</text><text class="dsmall" x="850" y="259" text-anchor="middle">learn · experiment · apply</text>
+<path class="edge" d="M850 150 V210 M760 247 H725 V170 H850 V150"/>
+<rect class="node" x="45" y="210" width="190" height="74" rx="10"/><text class="dtext" x="140" y="239" text-anchor="middle">Pruning snapshots</text><text class="dsmall" x="140" y="259" text-anchor="middle">BASELINE / POST</text>
+<rect class="node" x="280" y="210" width="190" height="74" rx="10"/><text class="dtext" x="375" y="239" text-anchor="middle">Key-state history</text><text class="dsmall" x="375" y="259" text-anchor="middle">SYSTEM$CLUSTERING_INFORMATION</text>
+<rect class="node" x="515" y="210" width="190" height="74" rx="10"/><text class="dtext" x="610" y="239" text-anchor="middle">Audit + credit history</text><text class="dsmall" x="610" y="259" text-anchor="middle">ROLLOUT_AUDIT / ACCOUNT_USAGE</text>
+<path class="edge" d="M850 284 V326 H610 V284 M850 326 H375 V284 M375 326 H140 V284"/>
+<rect class="node2" x="180" y="365" width="240" height="62" rx="10"/><text class="dtext" x="300" y="390" text-anchor="middle">Views and comparisons</text><text class="dsmall" x="300" y="408" text-anchor="middle">V_ROLLOUT_STATUS / V_PRUNING_DELTA</text>
+<rect class="node2" x="570" y="365" width="240" height="62" rx="10"/><text class="dtext" x="690" y="390" text-anchor="middle">Alerts + notifications</text><text class="dsmall" x="690" y="408" text-anchor="middle">credit spike / key change / regression</text>
+<path class="edge" d="M140 284 V345 H300 V365 M375 284 V345 H300 V365 M610 284 V345 H690 V365"/>
+</svg>
+</div>
+<h3>Execution flow</h3>
+<div class="grid">
+<div class="card"><h3>Discover</h3><p><code class="inline">01_candidate_discovery.sql</code> ranks observed single-table SELECT workloads using query history, access history and table metadata.</p></div>
+<div class="card"><h3>Control</h3><p><code class="inline">ROLLOUT_ALLOWLIST</code> is the explicit change gate. <code class="inline">ENABLE_AUTO_WAVE</code> acts only on listed tables in the selected wave.</p></div>
+<div class="card"><h3>Observe</h3><p>Snapshots, key history and automatic clustering history feed status views, pruning comparisons and alerts.</p></div>
+</div>
+<div class="callout warn"><strong>Boundary:</strong> This repository supplies SQL objects and operating patterns. It does not include a hosted service, scheduler outside Snowflake, CI pipeline, or a separate application runtime.</div>
+</section>
+
+<section id="structure">
+<div class="section-kicker">03 / Source map</div><h2>Repository structure</h2>
+<p class="lead">The supplied ZIP contains 19 archive entries, including 14 project files plus the root directory and macOS metadata. The meaningful project files are listed below.</p>
+<div class="table-wrap"><table><thead><tr><th>Path</th><th>Purpose</th><th>Start here?</th></tr></thead><tbody>
+<tr><td><code>README.md</code></td><td>Project purpose, quickstart, tested observations and known limitations.</td><td>Yes</td></tr>
+<tr><td><code>docs/architecture.md</code></td><td>Control-plane design, trust boundaries and component flow.</td><td>Yes</td></tr>
+<tr><td><code>docs/runbook.md</code></td><td>Lifecycle states, operational gotchas, monitoring and failure response.</td><td>Yes</td></tr>
+<tr><td><code>docs/finops.md</code></td><td>Optima cost model and workload-selection guidance.</td><td>Yes</td></tr>
+<tr><td><code>demo/demo_workload.sql</code></td><td>20-million-row synthetic workload and metadata demonstrations.</td><td>Optional; cost-aware</td></tr>
+<tr><td><code>sql/00_setup.sql</code></td><td>Control database, schema, metadata tables and operator role.</td><td>First SQL script</td></tr>
+<tr><td><code>sql/01_candidate_discovery.sql</code></td><td>Candidate ranking query against ACCOUNT_USAGE.</td><td>Discovery</td></tr>
+<tr><td><code>sql/02_baseline_capture.sql</code></td><td>Creates the baseline/post pruning capture procedure.</td><td>Before rollout</td></tr>
+<tr><td><code>sql/03_enable_wave.sql</code></td><td>Dry-run and enable procedure; saves and removes explicit keys before AUTO.</td><td>Core change</td></tr>
+<tr><td><code>sql/04_monitor.sql</code></td><td>Key history procedure, six-hour task, status and credit views.</td><td>After setup</td></tr>
+<tr><td><code>sql/05_pruning_delta.sql</code></td><td>Before/after pruning comparison view.</td><td>After snapshots</td></tr>
+<tr><td><code>sql/06_alerts.sql</code></td><td>Email integration and three alert definitions.</td><td>Optional</td></tr>
+<tr><td><code>sql/07_rollback.sql</code></td><td>Restores prior explicit key or drops clustering key.</td><td>Before production</td></tr>
+<tr><td><code>sql/99_teardown.sql</code></td><td>Commented destructive metadata cleanup.</td><td>Only deliberate teardown</td></tr>
+</tbody></table></div>
+<div class="callout warn"><strong>Archive gaps:</strong> No <code>LICENSE</code>, test directory, CI workflow, dependency manifest, connection profile, or deployment automation is present in this ZIP. The README links to <code>article/medium_article.md</code>, but that file is absent from the archive.</div>
+</section>
+
+<section id="prerequisites">
+<div class="section-kicker">04 / Before you begin</div><h2>Prerequisites</h2>
+<div class="grid">
+<div class="card"><h3>Snowflake account</h3><p>Required. The scripts depend on Snowflake SQL Scripting, ACCOUNT_USAGE, INFORMATION_SCHEMA, tasks, alerts and automatic clustering metadata.</p></div>
+<div class="card"><h3>Administrative deployment role</h3><p><code class="inline">00_setup.sql</code> switches between SYSADMIN and SECURITYADMIN to create the database, schema, role and grants.</p></div>
+<div class="card"><h3>Target table ownership</h3><p>The enable/rollback procedures use <code class="inline">EXECUTE AS OWNER</code>. The procedure owner must have authority to alter the target tables.</p></div>
+<div class="card"><h3>SQL execution client</h3><p>Use a Snowflake SQL worksheet or a supported CLI/client. The README's <code class="inline">!source</code> syntax is a SnowSQL-style client command, not SQL to paste into a worksheet.</p></div>
+<div class="card"><h3>Account Usage visibility</h3><p>The operator role is granted imported privileges on the SNOWFLAKE database for ACCOUNT_USAGE reads. Expect data latency.</p></div>
+<div class="card"><h3>Email notifications</h3><p>Optional for alerts. An email notification integration and approved recipients are required by <code class="inline">06_alerts.sql</code>. The alert objects must be resumed after creation for scheduled evaluation.</p></div>
+</div>
+<h3>Check your active role and context</h3>
+<pre><code>SELECT CURRENT_ACCOUNT(), CURRENT_USER(), CURRENT_ROLE(), CURRENT_WAREHOUSE();
+SELECT CURRENT_DATABASE(), CURRENT_SCHEMA();</code><button class="copy">Copy</button></pre>
+<div class="callout"><strong>Evidence note:</strong> The ZIP does not specify a minimum Snowflake edition, client version, warehouse size, or exact account-level grants beyond the SQL comments and statements. Confirm these with your Snowflake account administrators and current product documentation.</div>
+</section>
+
+<section id="installation">
+<div class="section-kicker">05 / Installation</div><h2>Setup the control plane</h2>
+<p class="lead">This is a SQL deployment. There is no package installation step in the repository.</p>
+<h3>1. Obtain the repository</h3>
+<pre><code>git clone https://github.com/satishkumarai/optima-auto-clustering.git
+cd optima-auto-clustering</code><button class="copy">Copy</button></pre>
+<h3>2. Deploy the control database and role</h3>
+<p>Run <code class="inline">sql/00_setup.sql</code> in a session able to use SYSADMIN and SECURITYADMIN. It creates <code class="inline">OPTIMA_OPS.CONTROL</code>, four metadata tables and the <code class="inline">OPTIMA_OPERATOR</code> role.</p>
+<h3>3. Create the procedures and views</h3>
+<pre><code>-- Execute these files in order using SnowSQL:
+!source sql/02_baseline_capture.sql
+!source sql/03_enable_wave.sql
+!source sql/04_monitor.sql
+!source sql/05_pruning_delta.sql
+!source sql/07_rollback.sql</code><button class="copy">Copy</button></pre>
+<p>Alternatively, open each file and execute its SQL statements in a Snowflake worksheet. Do not paste <code class="inline">!source</code> into a worksheet; it is a client directive.</p>
+<h3>4. Optional components</h3>
+<ul><li>Run <code class="inline">01_candidate_discovery.sql</code> to rank candidate tables.</li><li>Configure recipients and deploy <code class="inline">06_alerts.sql</code> only if email alerts are required.</li><li>Use <code class="inline">demo/demo_workload.sql</code> only in a sandbox after reviewing its resource impact.</li></ul>
+<div class="callout warn"><strong>Do not blindly run all scripts in production.</strong> Review role context, object ownership, target scope, email recipients and the SQL statements before execution. The scripts create or replace procedures, views, tasks and alerts. The task is created suspended and must be resumed deliberately; alert definitions in <code>06_alerts.sql</code> are also followed by commented RESUME statements.</div>
+</section>
+
+<section id="configuration">
+<div class="section-kicker">06 / Configuration</div><h2>Configuration and rollout controls</h2>
+<p class="lead">The toolkit is configured primarily through Snowflake control tables and procedure parameters, rather than a YAML or environment-file configuration system.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting / object</th><th>Type</th><th>Purpose</th><th>Evidence / default</th></tr></thead><tbody>
+<tr><td><code>ROLLOUT_ALLOWLIST.table_fqn</code></td><td>STRING</td><td>Fully qualified target table name.</td><td>Required for each rollout row.</td></tr>
+<tr><td><code>wave</code></td><td>NUMBER</td><td>Groups approved tables into rollout batches.</td><td>Required; example uses wave 1.</td></tr>
+<tr><td><code>owner_team</code></td><td>STRING</td><td>Ownership metadata for operations.</td><td>Optional column.</td></tr>
+<tr><td><code>prior_cluster_by</code></td><td>STRING</td><td>Stores the pre-rollout explicit key for rollback.</td><td>Populated by enable procedure.</td></tr>
+<tr><td><code>approved_by</code></td><td>STRING</td><td>Records the approver label.</td><td>Optional column; example uses a team role/name.</td></tr>
+<tr><td><code>CAPTURE_PRUNING(P_PHASE,P_WAVE,P_DAYS)</code></td><td>STRING, NUMBER, NUMBER</td><td>Chooses BASELINE/POST, wave and lookback window.</td><td>Example baseline 14 days; post 7 days.</td></tr>
+<tr><td><code>ENABLE_AUTO_WAVE(P_WAVE,P_DRY_RUN)</code></td><td>NUMBER, BOOLEAN</td><td>Chooses rollout wave and dry-run mode.</td><td>Use TRUE before FALSE.</td></tr>
+<tr><td><code>06_alerts.sql</code> recipients</td><td>Email address list</td><td>Controls who receives alert messages.</td><td>Placeholder <code>platform-team@example.com</code>; replace it.</td></tr>
+</tbody></table></div>
+<h3>Example allowlist row</h3>
+<pre><code>INSERT INTO OPTIMA_OPS.CONTROL.ROLLOUT_ALLOWLIST
+    (table_fqn, wave, owner_team, approved_by)
+VALUES
+    ('ANALYTICS.CORE.FACT_ORDERS', 1, 'commerce-data', 'platform-arch');</code><button class="copy">Copy</button></pre>
+<div class="callout warn"><strong>Identifier safety:</strong> <code>ENABLE_AUTO_WAVE</code> builds dynamic ALTER TABLE statements from <code>table_fqn</code>. Restrict write access to the allowlist, validate fully qualified identifiers before approval, and do not treat arbitrary user-supplied values as trusted identifiers.</div>
+</section>
+
+<section id="first-run">
+<div class="section-kicker">07 / First successful execution</div><h2>Run a controlled first rollout</h2>
+<p class="lead">The repository's core workflow is an allowlisted wave. Start with one non-critical table in a non-production environment and retain a known rollback path.</p>
+<div class="checklist" id="checklist">
+<label class="check"><input type="checkbox"><span>Control plane objects created from <code>00_setup.sql</code>.</span></label>
+<label class="check"><input type="checkbox"><span>Procedures and views deployed from scripts 02–05 and 07.</span></label>
+<label class="check"><input type="checkbox"><span>Target table owner / procedure owner permissions confirmed.</span></label>
+<label class="check"><input type="checkbox"><span>One approved, fully qualified table inserted into the allowlist.</span></label>
+<label class="check"><input type="checkbox"><span>Baseline captured and dry-run reviewed.</span></label>
+<label class="check"><input type="checkbox"><span>Explicit-key rollback value captured and approved.</span></label>
+<label class="check"><input type="checkbox"><span>Enable action executed and audit row reviewed.</span></label>
+</div>
+<h3>Step 1 — Add one table to wave 1</h3>
+<pre><code>INSERT INTO OPTIMA_OPS.CONTROL.ROLLOUT_ALLOWLIST
+    (table_fqn, wave, owner_team, approved_by)
+VALUES
+    ('ANALYTICS.CORE.FACT_ORDERS', 1, 'commerce-data', 'platform-arch');</code><button class="copy">Copy</button></pre>
+<h3>Step 2 — Capture the pre-change baseline</h3>
+<pre><code>CALL OPTIMA_OPS.CONTROL.CAPTURE_PRUNING('BASELINE', 1, 14);</code><button class="copy">Copy</button></pre>
+<p>This stores scan counts and bytes for allowlisted tables in the selected wave. The SQL filters to single-table SELECT queries because QUERY_HISTORY partition counts are query-level.</p>
+<h3>Step 3 — Dry-run the wave</h3>
+<pre><code>CALL OPTIMA_OPS.CONTROL.ENABLE_AUTO_WAVE(1, TRUE);
+
+SELECT *
+FROM OPTIMA_OPS.CONTROL.ROLLOUT_AUDIT
+WHERE action = 'DRY_RUN'
+ORDER BY action_ts DESC;</code><button class="copy">Copy</button></pre>
+<h3>Step 4 — Review and enable</h3>
+<pre><code>CALL OPTIMA_OPS.CONTROL.ENABLE_AUTO_WAVE(1, FALSE);
+
+SELECT *
+FROM OPTIMA_OPS.CONTROL.ROLLOUT_AUDIT
+WHERE table_fqn = 'ANALYTICS.CORE.FACT_ORDERS'
+ORDER BY action_ts DESC;</code><button class="copy">Copy</button></pre>
+<p>The procedure obtains clustering information, records any existing explicit key, drops that key if present, and then issues <code class="inline">ALTER TABLE ... CLUSTER BY AUTO</code>. Already-AUTO tables are skipped.</p><div class="callout warn"><strong>Partial-failure handling:</strong> the procedure catches per-table errors and logs them, but its exception block does not automatically restore an explicit key if the DROP succeeds and the subsequent AUTO ALTER fails. Check the audit row and saved <code>prior_cluster_by</code>; decide whether to invoke the rollback procedure.</div>
+<h3>Step 5 — Start key-state polling</h3>
+<pre><code>ALTER TASK OPTIMA_OPS.CONTROL.T_RECORD_KEY_STATE RESUME;</code><button class="copy">Copy</button></pre>
+<h3>Step 6 — Monitor and compare</h3>
+<pre><code>CALL OPTIMA_OPS.CONTROL.CAPTURE_PRUNING('POST', 1, 7);
+
+SELECT * FROM OPTIMA_OPS.CONTROL.V_ROLLOUT_STATUS;
+SELECT * FROM OPTIMA_OPS.CONTROL.V_PRUNING_DELTA;
+SELECT * FROM OPTIMA_OPS.CONTROL.V_OPTIMA_CREDITS;</code><button class="copy">Copy</button></pre>
+<div class="callout danger"><strong>Change warning:</strong> Enabling AUTO on a table with a manually selected key requires dropping that explicit key first. The procedure captures the prior key for rollback, but restoring it is itself a clustering-key change and may incur a one-time clustering cost.</div>
+<div class="callout"><strong>Expected output:</strong> Procedure return strings and table rows are defined in source, but no live execution output is included in the uploaded archive. Treat actual results as account-dependent and verify them in your account.</div>
+</section>
+
+<section id="features">
+<div class="section-kicker">08 / Capabilities</div><h2>Core features and practical usage</h2>
+<div class="card"><h3>Candidate discovery</h3><p><span class="tag">sql/01_candidate_discovery.sql</span><span class="tag good">Source verified</span></p><p>Ranks tables by query elapsed time and pruning ratio using QUERY_HISTORY, ACCESS_HISTORY and TABLES metadata. It limits candidates to base tables not already marked AUTO and to queries accessing a single base object.</p><p><strong>Use when:</strong> building an initial candidate list. Review append-only/time-ordered ingestion patterns and explicit keys before choosing AUTO.</p></div>
+<div class="card"><h3>Wave-based enablement and audit</h3><p><span class="tag">sql/03_enable_wave.sql</span><span class="tag good">Source verified</span></p><p>Uses <code class="inline">ROLLOUT_ALLOWLIST</code>, wave numbers, dry-run mode and <code class="inline">ROLLOUT_AUDIT</code>. The procedure executes as owner so it can perform table DDL when correctly owned.</p><p><strong>Use when:</strong> controlling scope and recording who executed a change. Access to allowlist writes is a critical governance control.</p></div>
+<div class="card"><h3>Pruning baseline and delta</h3><p><span class="tag">sql/02_baseline_capture.sql · sql/05_pruning_delta.sql</span><span class="tag good">Source verified</span></p><p>Stores BASELINE and POST snapshots and compares percentage of partitions scanned and GB scanned per query. Take POST snapshots after a key has appeared and enough workload history has accumulated.</p></div>
+<div class="card"><h3>Key decision history</h3><p><span class="tag">sql/04_monitor.sql</span><span class="tag good">Source verified</span></p><p>A stored procedure polls <code class="inline">SYSTEM$CLUSTERING_INFORMATION</code>; a six-hour task records changes in key state. The status view labels null key as LEARNING and a non-null key as KEY APPLIED.</p></div>
+<div class="card"><h3>Credit visibility and alerts</h3><p><span class="tag">sql/04_monitor.sql · sql/06_alerts.sql</span><span class="tag warn">Integration required</span></p><p><code class="inline">V_OPTIMA_CREDITS</code> reads AUTOMATIC_CLUSTERING_HISTORY and separates OPTIMA by VERSION. Three alerts cover a credit spike, key change and pruning regression. Alerts need an enabled email notification integration and valid recipients.</p></div>
+<div class="card"><h3>Rollback</h3><p><span class="tag">sql/07_rollback.sql</span><span class="tag warn">Cost-aware</span></p><p><code class="inline">ROLLBACK_TABLE</code> restores the stored explicit key or drops clustering if there was no prior key. The runbook notes that rollback does not switch the table back to Classic and restoring a key can trigger a one-time cost.</p></div>
+<h3>Lifecycle interpretation from the runbook</h3>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>How the repo detects it</th><th>Billing interpretation in docs</th></tr></thead><tbody><tr><td>LEARNING</td><td><code>is_cluster_by_auto=true</code>, key is null</td><td>No</td></tr><tr><td>EXPERIMENTING</td><td>Not directly visible; key may appear during validation</td><td>No, per repository documentation</td></tr><tr><td>KEY APPLIED</td><td>Key set and OPTIMA version appears in clustering history</td><td>Yes</td></tr><tr><td>ADAPTED</td><td>New key value appears in key-state history</td><td>Yes</td></tr></tbody></table></div>
+</section>
+
+<section id="testing">
+<div class="section-kicker">09 / Validation</div><h2>Testing and validation</h2>
+<p class="lead">The supplied archive does not contain automated tests, fixtures, test runners, CI workflows or a validation script. The README documents live-account observations and a SQL demo workload; these are not a substitute for a repeatable test suite.</p>
+<h3>Repository-provided validation paths</h3>
+<ul>
+<li>Run <code class="inline">demo/demo_workload.sql</code> in a disposable Snowflake environment to exercise a synthetic 20M-row table and inspect clustering metadata.</li>
+<li>Inspect <code class="inline">ROLLOUT_AUDIT</code> after dry-run and enable operations.</li>
+<li>Compare <code class="inline">V_ROLLOUT_STATUS</code>, <code class="inline">V_OPTIMA_CREDITS</code> and <code class="inline">V_PRUNING_DELTA</code> over a meaningful observation window.</li>
+<li>Confirm metadata using <code class="inline">INFORMATION_SCHEMA.TABLES</code> and <code class="inline">SYSTEM$CLUSTERING_INFORMATION</code>, rather than relying solely on SHOW TABLES output.</li>
+</ul>
+<h3>Useful verification queries</h3>
+<pre><code>-- Confirm AUTO metadata for your target table.
+SELECT table_catalog, table_schema, table_name,
+       clustering_key, auto_clustering_on, is_cluster_by_auto
+FROM OPTIMA_OPS.INFORMATION_SCHEMA.TABLES
+WHERE table_schema = 'CORE'
+  AND table_name = 'FACT_ORDERS';
+
+-- Inspect rollout actions.
+SELECT *
+FROM OPTIMA_OPS.CONTROL.ROLLOUT_AUDIT
+ORDER BY action_ts DESC;
+
+-- Inspect latest key state.
+SELECT *
+FROM OPTIMA_OPS.CONTROL.KEY_STATE_HISTORY
+QUALIFY ROW_NUMBER() OVER (
+  PARTITION BY table_fqn ORDER BY observed_at DESC
+) = 1;</code><button class="copy">Copy</button></pre>
+<div class="callout warn"><strong>Not tested by this guide:</strong> The archive contains author-reported observations in README/runbook comments, but no execution environment or raw test transcripts were supplied. No tests were executed while generating this HTML.</div>
+</section>
+
+<section id="deployment">
+<div class="section-kicker">10 / Environment management</div><h2>Deployment and operations</h2>
+<h3>Suggested promotion sequence</h3>
+<ol><li><strong>Sandbox:</strong> deploy control objects and use a disposable table. Review metadata, permissions and procedure behaviour.</li><li><strong>Development:</strong> add one low-risk candidate, capture baseline and exercise dry-run, enable and rollback.</li><li><strong>Pre-production:</strong> validate ownership boundaries, data latency, alert recipients and cost reporting.</li><li><strong>Production:</strong> promote small approved waves with explicit owner and approver metadata. Review pruning and credits over time.</li></ol>
+<p>These are operational recommendations; the repository does not define separate environment files or automated promotion pipelines.</p>
+<h3>Task and alert lifecycle</h3>
+<pre><code>-- Start six-hour key-state polling after reviewing task ownership.
+ALTER TASK OPTIMA_OPS.CONTROL.T_RECORD_KEY_STATE RESUME;
+
+-- Check task state.
+SHOW TASKS LIKE 'T_RECORD_KEY_STATE'
+  IN SCHEMA OPTIMA_OPS.CONTROL;
+
+-- Optional: resume alerts only after validating the email integration and recipients.
+ALTER ALERT OPTIMA_OPS.CONTROL.A_OPTIMA_CREDIT_SPIKE RESUME;
+ALTER ALERT OPTIMA_OPS.CONTROL.A_KEY_CHANGED RESUME;
+ALTER ALERT OPTIMA_OPS.CONTROL.A_PRUNING_REGRESSION RESUME;
+
+-- Pause polling when intentionally required.
+ALTER TASK OPTIMA_OPS.CONTROL.T_RECORD_KEY_STATE SUSPEND;</code><button class="copy">Copy</button></pre>
+<h3>Rollback one table</h3>
+<pre><code>CALL OPTIMA_OPS.CONTROL.ROLLBACK_TABLE(
+  'ANALYTICS.CORE.FACT_ORDERS'
+);</code><button class="copy">Copy</button></pre>
+<div class="callout danger"><strong>Teardown is not rollback.</strong> <code class="inline">99_teardown.sql</code> drops rollout metadata objects only when uncommented; it explicitly does not revert CLUSTER BY AUTO on production tables. Run table rollback first when required.</div>
+</section>
+
+<section id="security">
+<div class="section-kicker">11 / Security and governance</div><h2>Security boundaries</h2>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>Repository implementation</th><th>Operational requirement</th></tr></thead><tbody>
+<tr><td>Least-privilege operator</td><td><code>OPTIMA_OPERATOR</code> receives USAGE on control DB/schema, SELECT/INSERT on metadata tables and imported SNOWFLAKE privileges.</td><td>Review whether grants are appropriate for your account and add only required permissions.</td></tr>
+<tr><td>Table DDL authority</td><td>Enable and rollback procedures are <code>EXECUTE AS OWNER</code>.</td><td>Deploy procedure ownership under a role that owns or inherits ownership of intended target tables.</td></tr>
+<tr><td>Change scope</td><td>Allowlist plus wave number restricts which tables are processed.</td><td>Restrict INSERT/UPDATE/DELETE on allowlist to an approval-controlled role.</td></tr>
+<tr><td>Audit trail</td><td><code>ROLLOUT_AUDIT</code> records action, detail and CURRENT_USER().</td><td>Protect audit rows from modification and define retention/export requirements.</td></tr>
+<tr><td>Notifications</td><td>Email integration in <code>06_alerts.sql</code>.</td><td>Replace sample recipients and apply account-specific integration governance.</td></tr>
+</tbody></table></div>
+<div class="callout warn"><strong>Dynamic SQL:</strong> <code>table_fqn</code> is concatenated into dynamic SQL statements. Treat the allowlist as privileged configuration, validate identifiers and ensure only approved table names can be inserted. The source does not implement a dedicated identifier-validation routine.</div>
+<p>Secrets are not required by the SQL files in the archive. The email address in <code class="inline">06_alerts.sql</code> is a placeholder and should be replaced before deployment.</p>
+</section>
+
+<section id="troubleshooting">
+<div class="section-kicker">12 / Operational support</div><h2>Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Possible cause supported by repository</th><th>Diagnostic</th><th>Recommended response</th></tr></thead><tbody>
+<tr><td>Direct conversion to AUTO fails on a manually keyed table</td><td>Snowflake requires the manual clustering key to be dropped before setting AUTO, per README/runbook observation.</td><td><code>SELECT SYSTEM$CLUSTERING_INFORMATION('DB.SCHEMA.TABLE');</code></td><td>Use the wave procedure after confirming prior key capture and rollback plan.</td></tr>
+<tr><td>Enable wave logs an ERROR for a table</td><td>Procedure owner may not own the target table or have sufficient authority.</td><td><code>SELECT * FROM OPTIMA_OPS.CONTROL.ROLLOUT_AUDIT WHERE action='ERROR';</code></td><td>Correct procedure ownership/privileges, then rerun the wave. AUTO tables are skipped.</td></tr>
+<tr><td>Candidate query returns few or no tables</td><td>ACCOUNT_USAGE latency, 30-day filter, single-base-object filter or no qualifying SELECT activity.</td><td>Review QUERY_HISTORY and ACCESS_HISTORY for the selected period.</td><td>Wait for metadata latency; validate query activity and table scope.</td></tr>
+<tr><td>Baseline snapshots are empty or partial</td><td>ACCOUNT_USAGE latency or no qualifying single-table SELECT queries.</td><td><code>SELECT * FROM OPTIMA_OPS.CONTROL.PRUNING_SNAPSHOT;</code></td><td>Use observation windows of at least seven days, as advised in the runbook.</td></tr>
+<tr><td>Table appears not to be automatic in SHOW TABLES</td><td>Repository reports SHOW TABLES.automatic_clustering showed OFF for AUTO tables in its testing.</td><td>Query INFORMATION_SCHEMA.TABLES and SYSTEM$CLUSTERING_INFORMATION.</td><td>Use <code>IS_CLUSTER_BY_AUTO</code> and <code>AUTO_CLUSTERING_ON</code> metadata surfaces.</td></tr>
+<tr><td>Clone does not recluster</td><td>Runbook says clones inherit AUTO but start suspended.</td><td>Inspect AUTO metadata and automatic clustering state.</td><td>Only run <code>ALTER TABLE ... RESUME RECLUSTER</code> when the catch-up cost is understood.</td></tr>
+<tr><td>No key appears for a long time</td><td>Sparse workload or Optima has not selected a key; learning may remain a valid zero-cost state.</td><td><code>SELECT * FROM OPTIMA_OPS.CONTROL.V_ROLLOUT_STATUS;</code></td><td>Review query patterns and decide whether a manually selected key is preferable.</td></tr>
+<tr><td>Credit spike or unexpected cost</td><td>Key applied, high ingest volume, or heavy UPDATE/MERGE churn.</td><td><code>SELECT * FROM OPTIMA_OPS.CONTROL.V_OPTIMA_CREDITS;</code></td><td>Compare credits with ingested GB and evaluate explicit-key overlap trade-offs.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="production">
+<div class="section-kicker">13 / Production readiness</div><h2>Production considerations</h2>
+<div class="grid">
+<div class="card"><h3>Reliability</h3><p>Wave-level execution catches per-table exceptions and continues. Add operational review of ERROR rows and define retry ownership.</p></div>
+<div class="card"><h3>Cost</h3><p>Optima clustering is serverless; the runbook states resource monitors cannot cap its credits. Alerts are the repository's proposed guardrail.</p></div>
+<div class="card"><h3>Observability</h3><p>Audit, key-state history, pruning snapshots and credit views provide useful foundations. No dashboard or external telemetry export is included.</p></div>
+<div class="card"><h3>Performance</h3><p>Candidate discovery scans ACCOUNT_USAGE metadata and limits to single-table queries. Query-history latency and workload representativeness matter.</p></div>
+<div class="card"><h3>Recovery</h3><p>Prior explicit keys are stored for rollback. Rollback is a key change and may incur cost; it does not return the table to Classic.</p></div>
+<div class="card"><h3>Maintainability</h3><p>SQL scripts are ordered and documented, but there are no automated regression tests, release tags or CI checks in the supplied archive.</p></div>
+</div>
+<h3>FinOps decision rule documented by the project</h3>
+<p>The FinOps document describes Optima cost as uncompressed GB ingested × rate × overlap factor. It states the AUTO overlap factor is always 1, while explicit-key overlap depends on how naturally ordered arriving data is. The documented GA rate is 0.007 credits per uncompressed GB; verify the current Service Consumption Table before using that figure for planning.</p>
+<div class="callout"><strong>Example from docs (arithmetic, not measured telemetry):</strong> 500 uncompressed GB/day × 0.007 credits/GB × overlap 1 = 3.5 credits/day for AUTO after a key is applied. At explicit-key overlap 0.1, the example computes 0.35 credits/day.</div>
+<h3>Gaps worth addressing before broad rollout</h3>
+<ul><li>Add automated SQL validation or integration tests for procedures, permissions, edge cases and rollback.</li><li>Add a dedicated identifier-validation strategy for dynamic table names.</li><li>Document supported client setup and repeatable environment promotion.</li><li>Add retention and access controls for audit and key history tables.</li><li>Test alert delivery and alert conditions in a controlled account.</li><li>Review candidate discovery and baseline calculations against multi-table queries and self-joins; the README notes partition percentages can exceed 100% in some self-join cases.</li></ul>
+</section>
+
+<section id="explore">
+<div class="section-kicker">14 / Next steps</div><h2>Further exploration</h2>
+<ul>
+<li><a href="https://github.com/satishkumarai/optima-auto-clustering" target="_blank" rel="noopener">Repository root</a></li>
+<li><a href="https://github.com/satishkumarai/optima-auto-clustering/blob/main/README.md" target="_blank" rel="noopener">README.md</a></li>
+<li><a href="https://github.com/satishkumarai/optima-auto-clustering/tree/main/sql" target="_blank" rel="noopener">SQL deployment scripts</a></li>
+<li><a href="https://github.com/satishkumarai/optima-auto-clustering/tree/main/docs" target="_blank" rel="noopener">Architecture, FinOps and runbook docs</a></li>
+<li><a href="https://github.com/satishkumarai/optima-auto-clustering/blob/main/demo/demo_workload.sql" target="_blank" rel="noopener">Synthetic demo workload</a></li>
+<li><a href="https://github.com/satishkumarai/optima-auto-clustering/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
+</ul>
+<div class="callout good"><strong>Recommended next step:</strong> deploy the control plane in a sandbox, validate the one-table dry-run and rollback lifecycle, then promote a single low-risk table only after reviewing its ingest pattern, ownership and cost profile.</div>
+<h3>Author and publication</h3>
+<p><a href="https://www.linkedin.com/in/satishkumar-snowflake/" target="_blank" rel="noopener">Satish Kumar</a> · Senior Technical Specialist · LTIMindtree · <a href="https://medium.com/@snowflakechronicles" target="_blank" rel="noopener">Snowflake Chronicles</a></p>
+<footer class="footer">
+<h3>Snowflake Chronicles</h3><p class="muted">Learn. Build. Document. Share. Repeat.</p>
+<p>Created by <a href="https://www.linkedin.com/in/satishkumar-snowflake/" target="_blank" rel="noopener">Satish Kumar</a><br>Senior Technical Specialist · LTIMindtree</p>
+<div class="social">
+<a href="https://medium.com/@snowflakechronicles" target="_blank" rel="noopener">Medium — Articles</a>
+<a href="https://www.linkedin.com/in/satishkumar-snowflake/" target="_blank" rel="noopener">LinkedIn — Professional updates</a>
+<a href="https://github.com/satishkumarai" target="_blank" rel="noopener">GitHub — Open source</a>
+<a href="https://www.youtube.com/@snowflakechronicless" target="_blank" rel="noopener">YouTube — Demonstrations</a>
+<a href="https://x.com/snowflakechrons" target="_blank" rel="noopener">X — Technical updates</a>
+</div>
+<p class="small">Content and implementations are provided in my personal capacity. Snowflake Chronicles is an independent technical publication and is not affiliated with, sponsored by, or endorsed by Snowflake Inc. or LTIMindtree.</p>
+<p class="small">This guide is generated from the uploaded repository snapshot. Confirm current Snowflake product behaviour, pricing and account privileges before production deployment.</p>
+</footer>
+</section>
+</main>
+<script>
+(function(){
+ const root=document.documentElement, side=document.getElementById('sidebar'), menu=document.getElementById('menuBtn'), theme=document.getElementById('themeBtn'), progress=document.getElementById('progress');
+ menu.addEventListener('click',()=>side.classList.toggle('open'));
+ side.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>side.classList.remove('open')));
+ theme.addEventListener('click',()=>{const light=root.getAttribute('data-theme')!=='light';root.setAttribute('data-theme',light?'light':'dark');theme.textContent=light?'Dark theme':'Light theme';});
+ function update(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?(scrollY/max)*100:0)+'%';}
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ const links=[...document.querySelectorAll('#nav a')], sections=links.map(a=>document.querySelector(a.getAttribute('href')));
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-20% 0px -70% 0px'});
+ sections.forEach(s=>s&&observer.observe(s));
+ document.querySelectorAll('pre').forEach(pre=>{const btn=pre.querySelector('.copy');if(!btn)return;btn.addEventListener('click',async()=>{const code=pre.querySelector('code').innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';}catch(e){const t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();btn.textContent='Copied';}setTimeout(()=>btn.textContent='Copy',1400);});});
+ document.querySelectorAll('.check input').forEach(box=>box.addEventListener('change',()=>box.closest('.check').classList.toggle('done',box.checked)));
+})();
+</script>
+</body>
+</html>
