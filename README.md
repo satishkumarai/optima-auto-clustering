@@ -17,9 +17,9 @@ A governed rollout toolkit for **Snowflake Optima Clustering automatic clusterin
 
 A standalone, browser-based guide covering architecture, prerequisites, deployment, rollout workflow, monitoring, cost controls, rollback, troubleshooting, and operational checks:
 
-[Open the interactive Quickstart](QUICKSTART.html)
+[Open the interactive Quickstart](https://satishkumarai.github.io/optima-auto-clustering/QUICKSTART.html)
 
-The guide is self-contained and can also be published with GitHub Pages.
+The guide is a single self-contained file, served with GitHub Pages ([source](QUICKSTART.html)).
 
 ## Quickstart
 ```sql
@@ -61,7 +61,6 @@ SELECT * FROM OPTIMA_OPS.CONTROL.V_ROLLOUT_STATUS;
 - [docs/architecture.md](docs/architecture.md)
 - [docs/runbook.md](docs/runbook.md)
 - [docs/finops.md](docs/finops.md)
-- [article/medium_article.md](article/medium_article.md)
 
 ## Known limitations
 - `QUERY_HISTORY` partition counts are per query. Discovery and baseline only use single-table queries. Self-joins can still push the percentage above 100%.
